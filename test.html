@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Script Kittens</title>
+    <style>
+        body { 
+            background: #0f0b1b; 
+            color: #fff; 
+            font-family: Arial, sans-serif; 
+            padding: 20px;
+        }
+        .test { 
+            background: rgba(143, 0, 255, 0.2); 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test">
+        <h1>🎮 Script Kittens - Test Page</h1>
+        <p>If you can see this, the basic HTML is working.</p>
+        <p>Check browser console (F12) for JavaScript errors...</p>
+    </div>
+
+    <script>
+        console.log('✅ Test page loaded successfully');
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ DOM Content Loaded');
+            document.body.style.background = 'linear-gradient(135deg, #0f0b1b, #1a1625)';
+        });
+    </script>
+</body>
+</html>

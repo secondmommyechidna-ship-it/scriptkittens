@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Script Kittens | Elite Free Fire Tools & Bots</title>
+    <meta name="description" content="Premium Free Fire tools, bots, and gaming solutions by Script Kittens Studio">
+    <link rel="stylesheet" href="styles.css?v=40.0">
+    <link rel="stylesheet" href="login-premium.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.1/dist/lenis.min.js"></script>
+</head>
+<body>
+    <!-- Preloader - Text Animation -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="text-loader">
+                <div class="loader-letters">
+                    <span class="loader-letter" data-letter="S">S</span>
+                    <span class="loader-letter" data-letter="C">C</span>
+                    <span class="loader-letter" data-letter="R">R</span>
+                    <span class="loader-letter" data-letter="I">I</span>
+                    <span class="loader-letter" data-letter="P">P</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-space"></span>
+                    <span class="loader-letter" data-letter="K">K</span>
+                    <span class="loader-letter" data-letter="I">I</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-letter" data-letter="E">E</span>
+                    <span class="loader-letter" data-letter="N">N</span>
+                    <span class="loader-letter" data-letter="S">S</span>
+                </div>
+                <div class="loader-subtext">
+                    <span class="loader-sub-line"></span>
+                    <span class="loader-sub-label">INITIALIZING</span>
+                    <span class="loader-sub-line"></span>
+                </div>
+                <div class="loader-percentage">
+                    <span class="percentage-value">0</span>
+                    <span class="percentage-symbol">%</span>
+                </div>
+                <div class="loader-bar-wrap">
+                    <div class="loader-bar-track">
+                        <div class="loader-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- LEFT SIDEBAR PANEL -->
+    <aside class="side-panel" id="sidePanel">
+        <div class="panel-glow-border"></div>
+        
+        <div class="panel-header">
+            <div class="panel-logo">
+                <!-- Rotating Cat GIFs -->
+                <div class="logo-gif-carousel">
+                    <img src="https://i.postimg.cc/sg838cbj/download-(7).gif" alt="Cat" class="logo-gif active" loading="eager">
+                    <img src="https://i.postimg.cc/RVgS19R6/jentop-lisabottom-fanfiction-Fanfiction-amreading-books-wattpad.gif" alt="Cat" class="logo-gif" loading="eager">
+                    <img src="https://i.postimg.cc/CLhMfdjM/download-(6).gif" alt="Cat" class="logo-gif" loading="eager">
+                    <img src="https://i.postimg.cc/2jF86nBN/download-(5).gif" alt="Cat" class="logo-gif" loading="eager">
+                    <img src="https://i.postimg.cc/hvrS5qqc/download-(4).gif" alt="Cat" class="logo-gif" loading="eager">
+                    <img src="https://i.postimg.cc/nrZF2hgB/Kittycass-Peachcat-GIF-Kittycass-Peachcat-What-Discover-Share-GIFs.gif" alt="Cat" class="logo-gif" loading="eager">
+                </div>
+            </div>
+                <div class="panel-brand">
+                <div class="brand-title">
+                    <span class="brand-line-1">SCRIPT</span>
+                    <span class="brand-line-2">KITTENS</span>
+                </div>
+                <span class="brand-desc"><span class="brand-desc-dot"></span> Elite Gaming Tools Studio</span>
+            </div>
+        </div>
+
+
+        <nav class="panel-nav">
+            <a href="#home" class="panel-tab active" data-section="home">
+                <div class="tab-icon"><i class="fas fa-home"></i></div>
+                <span class="tab-text">Home</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#products" class="panel-tab" data-section="products">
+                <div class="tab-icon"><i class="fas fa-box"></i></div>
+                <span class="tab-text">Products</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#features" class="panel-tab" data-section="features">
+                <div class="tab-icon"><i class="fas fa-star"></i></div>
+                <span class="tab-text">Features</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#pricing" class="panel-tab" data-section="pricing">
+                <div class="tab-icon"><i class="fas fa-code"></i></div>
+                <span class="tab-text">API Access</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#cheats" class="panel-tab" data-section="cheats">
+                <div class="tab-icon"><i class="fas fa-gamepad"></i></div>
+                <span class="tab-text">Free Cheats</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#courses" class="panel-tab" data-section="courses">
+                <div class="tab-icon"><i class="fas fa-graduation-cap"></i></div>
+                <span class="tab-text">Courses</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#about" class="panel-tab" data-section="about">
+                <div class="tab-icon"><i class="fas fa-heart"></i></div>
+                <span class="tab-text">About Us</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+            <a href="#team" class="panel-tab" data-section="team">
+                <div class="tab-icon"><i class="fas fa-users"></i></div>
+                <span class="tab-text">Team</span>
+                <span class="tab-arrow"><i class="fas fa-chevron-right"></i></span>
+            </a>
+        </nav>
+
+        <!-- Minecraft Torch with Purple Fire Effect -->
+        <div class="torch-container">
+            <div class="torch-purple-glow"></div>
+            <div class="torch-flame-particles">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="pixel-torch">
+                <div class="torch-flame-core"></div>
+                <div class="torch-flame-outer"></div>
+                <div class="torch-head-top"></div>
+                <div class="torch-head-bottom"></div>
+                <div class="torch-stick"></div>
+            </div>
+            <div class="torch-light-pool"></div>
+            <div class="torch-wall-wash"></div>
+        </div>
+
+        <div class="panel-divider"><span>CONNECT</span></div>
+
+        <div class="panel-socials">
+            <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="social-btn discord animated-social">
+                <img src="https://i.postimg.cc/rwKC9VS0/Guts-discord-icon.jpg" alt="Discord" class="discord-avatar">
+                <span class="social-glow"></span>
+            </a>
+            <a href="#" class="social-btn whatsapp animated-social">
+                <img src="https://files.catbox.moe/yog0ab.jfif" alt="WhatsApp" class="discord-avatar">
+                <span class="social-glow"></span>
+            </a>
+            <a href="#" class="social-btn instagram animated-social">
+                <img src="https://files.catbox.moe/twwqg8.jfif" alt="Instagram" class="discord-avatar">
+                <span class="social-glow"></span>
+            </a>
+            <a href="#" class="social-btn youtube animated-social">
+                <img src="https://files.catbox.moe/kn0y7i.jfif" alt="YouTube" class="discord-avatar" style="border-radius:8px;">
+                <span class="social-glow"></span>
+            </a>
+        </div>
+
+        <div class="panel-footer">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>All Systems Online</span>
+            </div>
+        </div>
+        <p class="panel-copyright">© 2026 Script Kittens</p>
+        </div>
+    </aside>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Interactive Particle Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 3D Container -->
+    <div id="three-container"></div>
+
+    <!-- Floating Anime GIFs -->
+    <div class="floating-anime-gifs">
+        <div class="anime-gif gif-1">
+            <img src="https://i.postimg.cc/9X67jX22/Ghastly.gif" alt="" loading="lazy">
+        </div>
+        <div class="anime-gif gif-4">
+            <img src="https://i.postimg.cc/wxn0bsjL/download-(3).gif" alt="" loading="lazy">
+        </div>
+    </div>
+
+    <!-- Fantasy Orbs -->
+    <div class="fantasy-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line"><span class="word">SCRIPT</span></span>
+                <span class="title-line"><span class="word text-gradient">KITTENS</span></span>
+            </h1>
+
+            <p class="hero-tagline animated-gradient">REDEFINING THE IMPOSSIBLE</p>
+
+            <p class="hero-description">
+                Welcome to Script Kittens — your ultimate destination for premium Free Fire automation solutions. 
+                Our cutting-edge tools are meticulously crafted with advanced algorithms and robust security protocols, 
+                ensuring seamless performance and maximum efficiency. Whether you're looking to enhance your gaming experience 
+                or streamline your workflow, our professional-grade software delivers unparalleled results with zero compromises.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">
+                    <span class="btn-bg"></span>
+                    <span class="btn-content"><i class="fas fa-rocket"></i> Explore Tools</span>
+                </a>
+                <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="btn-secondary">
+                    <span class="btn-content"><i class="fab fa-discord"></i> Join Community</span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value" data-count="50000">0</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value" data-count="25">0</span>
+                    <span class="stat-label">Premium Tools</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-value" data-count="99">0</span>
+                    <span class="stat-suffix">%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Right Control Buttons -->
+        <div class="top-controls">
+            <button class="control-btn" id="loginBtn" title="Login">
+                <i class="fas fa-user"></i>
+                <span>Login</span>
+            </button>
+            <button class="control-btn" id="cursorBtn" title="Toggle Cursor">
+                <i class="fas fa-mouse-pointer"></i>
+                <span>Cursor</span>
+            </button>
+        </div>
+
+        <!-- Profile Circle Button -->
+        <button class="profile-circle-btn" id="profileBtn" title="Furqan - Founder">
+            <img src="https://files.catbox.moe/f7mmfi.jpg" alt="Furqan" onerror="this.src='https://i.pravatar.cc/150?img=68'">
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+                <div class="user-dropdown-avatar">
+                    <img src="https://files.catbox.moe/f7mmfi.jpg" alt="Furqan">
+                    <span class="user-status-indicator online"></span>
+                </div>
+                <div class="user-dropdown-info">
+                    <h3 class="user-dropdown-name">Furqan</h3>
+                    <p class="user-dropdown-username">@furqan_dev</p>
+                    <span class="user-role-badge">
+                        <i class="fas fa-crown"></i> Premium
+                    </span>
+                </div>
+                <button class="user-dropdown-close" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="user-dropdown-status">
+                <div class="status-item">
+                    <i class="fas fa-circle status-icon"></i>
+                    <span>Set status</span>
+                </div>
+            </div>
+
+            <div class="user-dropdown-section">
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Statistics</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Achievements</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-star"></i>
+                    <span>Favorites</span>
+                </a>
+            </div>
+
+            <div class="user-dropdown-divider"></div>
+
+            <div class="user-dropdown-section">
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-palette"></i>
+                    <span>Appearance</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy</span>
+                </a>
+            </div>
+
+            <div class="user-dropdown-divider"></div>
+
+            <div class="user-dropdown-section">
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="#" class="user-dropdown-item">
+                    <i class="fas fa-keyboard"></i>
+                    <span>Keyboard Shortcuts</span>
+                </a>
+            </div>
+
+            <div class="user-dropdown-divider"></div>
+
+            <div class="user-dropdown-section">
+                <a href="#" class="user-dropdown-item danger">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Hero Command Center — Premium Card Terminal -->
+        <div class="hero-3d-section">
+            <div class="command-center" id="commandCenter">
+
+                <!-- Ambient glow behind card -->
+                <div class="cc-ambient"></div>
+
+                <!-- Main Card Shell -->
+                <div class="cc-card">
+                    <!-- Card Top — Live Stats Bar -->
+                    <div class="cc-topbar">
+                        <div class="cc-topbar__left">
+                            <span class="cc-topbar__badge"><i class="fas fa-bolt"></i> LIVE</span>
+                            <span class="cc-topbar__stat"><i class="fas fa-users"></i> <span id="onlineCount">2,847</span> online</span>
+                        </div>
+                        <div class="cc-topbar__right">
+                            <span class="cc-topbar__stat"><i class="fas fa-wifi"></i> <span id="pingValue">12ms</span></span>
+                            <span class="cc-topbar__stat"><i class="fas fa-clock"></i> <span id="ccUptime">00:00:00</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Window -->
+                    <div class="cc-terminal">
+                        <!-- Title bar -->
+                        <div class="cc-terminal__bar">
+                            <div class="cc-terminal__dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="cc-terminal__title"><i class="fas fa-lock"></i> script-kittens — bash</span>
+                            <div class="cc-terminal__actions">
+                                <i class="fas fa-minus"></i>
+                                <i class="far fa-clone"></i>
+                                <i class="fas fa-times"></i>
+                            </div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="cc-terminal__tabs">
+                            <span class="cc-tab active" data-tab="main"><i class="fas fa-terminal"></i> main.sh</span>
+                            <span class="cc-tab" data-tab="logs"><i class="fas fa-stream"></i> live.log</span>
+                            <span class="cc-tab" data-tab="monitor"><i class="fas fa-chart-area"></i> monitor</span>
+                        </div>
+
+                        <!-- Tab: Main Terminal -->
+                        <div class="cc-tab-panel active" data-panel="main">
+                            <div class="cc-terminal__body" id="terminalBody">
+                                <div class="cc-line cc-line--comment">// Script Kittens Engine v4.2.0 — Elite Gaming Suite</div>
+                                <div class="cc-line cc-line--comment">// Type 'help' for available commands</div>
+                                <div class="cc-line cc-line--blank"></div>
+                                <div class="cc-line"><span class="cc-prompt">❯</span> <span class="cc-cmd">initialize</span> <span class="cc-flag">--mode</span>=stealth</div>
+                                <div class="cc-line cc-line--success"><i class="fas fa-check-circle"></i> Engine initialized — stealth mode active</div>
+                                <div class="cc-line"><span class="cc-prompt">❯</span> <span class="cc-cmd">scan</span> <span class="cc-flag">--target</span>=lobby</div>
+                                <div class="cc-line cc-line--info"><i class="fas fa-search"></i> Scanning... 48 players detected</div>
+                                <div class="cc-line"><span class="cc-prompt">❯</span> <span class="cc-cmd">deploy</span> <span class="cc-flag">--module</span>=aimbot <span class="cc-flag">--precision</span>=head</div>
+                                <div class="cc-line cc-line--success"><i class="fas fa-crosshairs"></i> Module deployed — precision lock engaged</div>
+                                <div class="cc-line cc-line--typing" id="typingLine">
+                                    <span class="cc-prompt">❯</span> <span class="cc-cursor">|</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Live Logs -->
+                        <div class="cc-tab-panel" data-panel="logs">
+                            <div class="cc-terminal__body cc-logs-body" id="logsBody">
+                                <div class="cc-line cc-line--comment">// Live system feed — streaming...</div>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Monitor -->
+                        <div class="cc-tab-panel" data-panel="monitor">
+                            <div class="cc-terminal__body cc-monitor-body">
+                                <div class="cc-monitor-header">SYSTEM PERFORMANCE</div>
+                                <div class="cc-monitor-grid">
+                                    <div class="cc-monitor-card">
+                                        <div class="cc-monitor-card__label">CPU</div>
+                                        <div class="cc-monitor-card__bar"><div class="cc-monitor-bar__fill" data-val="23" style="--bar-color: #34d399"></div></div>
+                                        <div class="cc-monitor-card__val" id="monCpu">23%</div>
+                                    </div>
+                                    <div class="cc-monitor-card">
+                                        <div class="cc-monitor-card__label">RAM</div>
+                                        <div class="cc-monitor-card__bar"><div class="cc-monitor-bar__fill" data-val="41" style="--bar-color: #a855f7"></div></div>
+                                        <div class="cc-monitor-card__val" id="monRam">41%</div>
+                                    </div>
+                                    <div class="cc-monitor-card">
+                                        <div class="cc-monitor-card__label">GPU</div>
+                                        <div class="cc-monitor-card__bar"><div class="cc-monitor-bar__fill" data-val="67" style="--bar-color: #38bdf8"></div></div>
+                                        <div class="cc-monitor-card__val" id="monGpu">67%</div>
+                                    </div>
+                                    <div class="cc-monitor-card">
+                                        <div class="cc-monitor-card__label">NET</div>
+                                        <div class="cc-monitor-card__bar"><div class="cc-monitor-bar__fill" data-val="35" style="--bar-color: #ec4899"></div></div>
+                                        <div class="cc-monitor-card__val" id="monNet">35%</div>
+                                    </div>
+                                </div>
+                                <div class="cc-monitor-wave" id="monitorWave">
+                                    <canvas id="waveCanvas" width="500" height="80"></canvas>
+                                </div>
+                                <div class="cc-monitor-footer">
+                                    <span class="cc-monitor-tag green"><i class="fas fa-circle"></i> Healthy</span>
+                                    <span class="cc-monitor-tag">Latency: <strong id="monLatency">12ms</strong></span>
+                                    <span class="cc-monitor-tag">Threads: <strong>8</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Action Buttons -->
+                    <div class="cc-actions">
+                        <button class="cc-action-btn" data-cmd="help"><i class="fas fa-question-circle"></i><span>Help</span></button>
+                        <button class="cc-action-btn" data-cmd="status"><i class="fas fa-heartbeat"></i><span>Status</span></button>
+                        <button class="cc-action-btn cc-action-btn--primary" data-cmd="deploy --all"><i class="fas fa-rocket"></i><span>Deploy All</span></button>
+                        <button class="cc-action-btn" data-cmd="scan --lobby"><i class="fas fa-satellite-dish"></i><span>Scan</span></button>
+                        <button class="cc-action-btn" data-cmd="boost --fps"><i class="fas fa-bolt"></i><span>Boost</span></button>
+                    </div>
+
+                    <!-- Card Footer — Status strip -->
+                    <div class="cc-footer">
+                        <div class="cc-footer__left">
+                            <span class="cc-footer__tag"><i class="fas fa-shield-alt"></i> Anti-Ban Active</span>
+                            <span class="cc-footer__tag"><i class="fas fa-code-branch"></i> v4.2.0</span>
+                        </div>
+                        <div class="cc-footer__right">
+                            <span class="cc-footer__tag cc-footer__tag--live"><span class="cc-live-dot"></span> All Systems Operational</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live notifications -->
+                <div class="cc-notifications" id="ccNotifications"></div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">OUR ARSENAL</span>
+                <h2 class="section-title">Premium <span class="text-gradient">Products</span></h2>
+                <p class="section-desc">Elite Free Fire tools designed for serious gamers</p>
+            </div>
+
+            <!-- Premium Products Showcase Carousel -->
+            <div class="products-showcase">
+                <!-- Stage: Info Panel + Card Slider + Arrows -->
+                <div class="showcase-stage">
+                    <!-- Product Info Panel (left side) -->
+                    <div class="showcase-info-panel">
+                        <div class="showcase-product-name"></div>
+                        <div class="showcase-product-type"></div>
+                        <div class="showcase-product-desc"></div>
+                        <div class="showcase-product-price"></div>
+                        <div class="showcase-product-cta"></div>
+                    </div>
+
+                    <!-- Products Slider -->
+                    <div class="products-slider-track">
+                        <div class="showcase-spotlight"></div>
+                        <div class="products-grid-new">
+                
+                <!-- Premium Kitty Panel -->
+                <div class="product-card-new" data-aos="fade-up">
+                    <div class="card-orb orb-1"></div>
+                    <div class="card-orb orb-2"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-glow-border"></div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-crown"></i></div>
+                            <div class="card-badge hot">BEST SELLER</div>
+                        </div>
+                        <h3 class="card-title">Premium Kitty Panel</h3>
+                        <span class="card-type">EXTERNAL</span>
+                        
+                        <div class="card-features">
+                            <div class="feature-item"><i class="fas fa-crosshairs"></i><span>Aimbot Suite (Head, Neck, Body, Drag)</span></div>
+                            <div class="feature-item"><i class="fas fa-eye"></i><span>ESP & Chams (Box, RGB, Moco)</span></div>
+                            <div class="feature-item"><i class="fas fa-camera"></i><span>Sniper Scope, Quick & Camera</span></div>
+                            <div class="feature-item"><i class="fas fa-tv"></i><span>Streamer Mode</span></div>
+                        </div>
+                        
+                        <div class="card-pricing">
+                            <div class="price-box">
+                                <span class="price-label">1 MONTH</span>
+                                <span class="price-value">$9.99</span>
+                            </div>
+                            <div class="price-box featured">
+                                <span class="price-label">PERMANENT</span>
+                                <span class="price-value">$14.99</span>
+                            </div>
+                        </div>
+                        <div class="alt-currencies">2000-4000 PKR • 1000-2000 INR</div>
+                        
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="card-cta">
+                            <span>Get Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Internal Kitty Panel -->
+                <div class="product-card-new" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-orb orb-1"></div>
+                    <div class="card-orb orb-2"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-glow-border"></div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="card-icon cyan"><i class="fas fa-microchip"></i></div>
+                            <div class="card-badge cyan">ADVANCED</div>
+                        </div>
+                        <h3 class="card-title">Internal Kitty Panel</h3>
+                        <span class="card-type">INTERNAL</span>
+                        
+                        <div class="card-features">
+                            <div class="feature-item"><i class="fas fa-crosshairs"></i><span>Silent Aim & Head Rotation</span></div>
+                            <div class="feature-item"><i class="fas fa-bolt"></i><span>Teleport, Speed Hack, Fly</span></div>
+                            <div class="feature-item"><i class="fas fa-infinity"></i><span>Unlimited Ammo, No Recoil</span></div>
+                            <div class="feature-item"><i class="fas fa-ghost"></i><span>Full ESP & Skeleton</span></div>
+                        </div>
+                        
+                        <div class="card-pricing triple">
+                            <div class="price-box small">
+                                <span class="price-label">1 DAY</span>
+                                <span class="price-value">$1</span>
+                            </div>
+                            <div class="price-box small">
+                                <span class="price-label">1 MONTH</span>
+                                <span class="price-value">$14.99</span>
+                            </div>
+                            <div class="price-box featured">
+                                <span class="price-label">PERMANENT</span>
+                                <span class="price-value">$24.99</span>
+                            </div>
+                        </div>
+                        <div class="alt-currencies">2500-5000 PKR • 1500-3500 INR</div>
+                        
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="card-cta cyan">
+                            <span>Get Now</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Premium Kitty Codes -->
+                <div class="product-card-new" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-orb orb-1"></div>
+                    <div class="card-orb orb-2"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-glow-border"></div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="card-icon pink"><i class="fas fa-code"></i></div>
+                            <div class="card-badge pink">BEST VALUE</div>
+                        </div>
+                        <h3 class="card-title">Premium Kitty Codes</h3>
+                        <span class="card-type">EXTERNAL CODES</span>
+                        
+                        <div class="card-features">
+                            <div class="feature-item"><i class="fas fa-crosshairs"></i><span>Aimbot x64 & x86</span></div>
+                            <div class="feature-item"><i class="fas fa-map-marker-alt"></i><span>Sniper & Ammo Location</span></div>
+                            <div class="feature-item"><i class="fas fa-running"></i><span>Speed Hack & Fly Run</span></div>
+                            <div class="feature-item"><i class="fas fa-palette"></i><span>All Chams Types</span></div>
+                        </div>
+                        
+                        <div class="card-pricing single">
+                            <div class="price-box featured large">
+                                <span class="price-label">PERMANENT</span>
+                                <span class="price-value">$4.99</span>
+                            </div>
+                        </div>
+                        <div class="card-note">Love & Support included</div>
+                        
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="card-cta pink">
+                            <span>Get Codes</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Free Fire API -->
+                <div class="product-card-new" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-orb orb-1"></div>
+                    <div class="card-orb orb-2"></div>
+                    <div class="card-shine"></div>
+                    <div class="card-glow-border"></div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="card-icon green"><i class="fas fa-server"></i></div>
+                            <div class="card-badge green">DEVELOPERS</div>
+                        </div>
+                        <h3 class="card-title">Free Fire API</h3>
+                        <span class="card-type">API SERVICES</span>
+                        
+                        <div class="card-features">
+                            <div class="feature-item"><i class="fas fa-plug"></i><span>Player Info & Like API</span></div>
+                            <div class="feature-item"><i class="fas fa-envelope"></i><span>Friend Request Spam API</span></div>
+                            <div class="feature-item"><i class="fas fa-key"></i><span>JWT Token & UID Bypass</span></div>
+                            <div class="feature-item"><i class="fas fa-bolt"></i><span>24/7 Uptime & Fast Response</span></div>
+                        </div>
+                        
+                        <div class="card-pricing single">
+                            <div class="price-box featured large">
+                                <span class="price-label">STARTING FROM</span>
+                                <span class="price-value">$1<small>/endpoint</small></span>
+                            </div>
+                        </div>
+                        <div class="card-note">Contact for API keys</div>
+                        
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="card-cta green">
+                            <span>Get API</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+
+                    </div><!-- end products-slider-track -->
+
+                    <!-- Left Arrow -->
+                    <button class="showcase-arrow arrow-left" aria-label="Previous product">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <!-- Right Arrow -->
+                    <button class="showcase-arrow arrow-right" aria-label="Next product">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div><!-- end showcase-stage -->
+
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">WHY CHOOSE US</span>
+                <h2 class="section-title">Elite <span class="text-gradient">Features</span></h2>
+                <p class="section-desc">Built with cutting-edge technology</p>
+            </div>
+
+            <div class="features-showcase">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>AI-Powered</h3>
+                        <p>Machine learning algorithms that adapt continuously.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h3>Undetectable</h3>
+                        <p>Advanced stealth technology keeps you safe.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Optimized for speed with parallel processing.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Multi-Region</h3>
+                        <p>Support for all server regions worldwide.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Auto-Update</h3>
+                        <p>Automatic updates for latest features.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock technical support.</p>
+                    </div>
+                </div>
+
+                <div class="features-3d-showcase">
+                    <div class="showcase-model">
+                        <div class="showcase-geometric">
+                            <div class="geo-cube">
+                                <div class="cube-container">
+                                    <div class="cube-face"><i class="fas fa-code"></i></div>
+                                    <div class="cube-face"><i class="fas fa-cog"></i></div>
+                                    <div class="cube-face"><i class="fas fa-bolt"></i></div>
+                                    <div class="cube-face"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="cube-face"><i class="fas fa-rocket"></i></div>
+                                    <div class="cube-face"><i class="fas fa-star"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">PRICING</span>
+                <h2 class="section-title">API <span class="text-gradient">Access</span></h2>
+                <p class="section-desc">Choose the plan that fits your workflow. Upgrade or cancel anytime.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Free -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-icon"><i class="fas fa-leaf"></i></div>
+                        <span class="pricing-name">Free</span>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">0</span>
+                        </div>
+                        <span class="pricing-period">forever</span>
+                    </div>
+                    <div class="pricing-divider"></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 Daily API Calls</li>
+                        <li><i class="fas fa-check"></i> Basic Tools Access</li>
+                        <li><i class="fas fa-check"></i> Community Support</li>
+                        <li class="muted"><i class="fas fa-times"></i> Priority Queue</li>
+                        <li class="muted"><i class="fas fa-times"></i> Early Access</li>
+                    </ul>
+                    <a href="/static/index.html" class="pricing-btn secondary">
+                        <span>Get Started</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Monthly — Featured -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge"><i class="fas fa-bolt"></i> MOST POPULAR</div>
+                    <div class="pricing-header">
+                        <div class="pricing-icon"><i class="fas fa-crown"></i></div>
+                        <span class="pricing-name">Monthly</span>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">5</span>
+                        </div>
+                        <span class="pricing-period">per month</span>
+                    </div>
+                    <div class="pricing-divider"></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited API Calls</li>
+                        <li><i class="fas fa-check"></i> All Tools Access</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Early Access to New Tools</li>
+                        <li><i class="fas fa-check"></i> Exclusive Discord Role</li>
+                    </ul>
+                    <a href="checkout.html?plan=monthly" class="pricing-btn primary">
+                        <span>Get Started</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Weekly -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-icon"><i class="fas fa-bolt"></i></div>
+                        <span class="pricing-name">Weekly</span>
+                        <div class="pricing-price">
+                            <span class="currency">$</span>
+                            <span class="amount">2</span>
+                        </div>
+                        <span class="pricing-period">per week</span>
+                    </div>
+                    <div class="pricing-divider"></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited API Calls</li>
+                        <li><i class="fas fa-check"></i> All Tools Access</li>
+                        <li><i class="fas fa-check"></i> Discord Support</li>
+                        <li class="muted"><i class="fas fa-times"></i> Early Access</li>
+                        <li class="muted"><i class="fas fa-times"></i> Exclusive Role</li>
+                    </ul>
+                    <a href="checkout.html?plan=weekly" class="pricing-btn secondary">
+                        <span>Get Started</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Cheats Section - Gateway -->
+    <section id="cheats" class="free-cheats-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">FREE VAULT</span>
+                <h2 class="section-title">Free <span class="text-gradient">Cheats</span></h2>
+                <p class="section-desc">Browse, upload, and download community codes & projects — all free, all open.</p>
+            </div>
+
+            <div class="cheats-gateway">
+                <div class="cheats-gateway-cards">
+                    <div class="cheats-gateway-card">
+                        <div class="cheats-gw-icon"><i class="fas fa-code"></i></div>
+                        <h3>Code Vault</h3>
+                        <p>Browse and share scripts, configs, and code snippets from the community.</p>
+                        <span class="cheats-gw-count"><i class="fas fa-file-code"></i> 50+ Scripts</span>
+                    </div>
+                    <div class="cheats-gateway-card">
+                        <div class="cheats-gw-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Projects Hub</h3>
+                        <p>Download full projects, tools, and utilities built by our community members.</p>
+                        <span class="cheats-gw-count"><i class="fas fa-folder-open"></i> 20+ Projects</span>
+                    </div>
+                </div>
+                <a href="cheats.html" class="cheats-gateway-btn" id="openCheatsPage">
+                    <span class="btn-bg"></span>
+                    <span class="btn-shimmer"></span>
+                    <span class="btn-content"><i class="fas fa-rocket"></i> Open Free Cheats Vault <i class="fas fa-arrow-right btn-arrow"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-badge">PREMIUM EDUCATION</span>
+                <h2 class="section-title">Master <span class="text-gradient">Game Hacking</span></h2>
+                <p class="section-desc">Go from zero to elite. Our professional courses teach you everything — from finding offsets to building undetectable tools.</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1: C# .NET External -->
+                <div class="course-card course-card--purple">
+                    <div class="course-card-shimmer"></div>
+                    <div class="course-card-badge"><i class="fas fa-fire"></i> BESTSELLER</div>
+                    
+                    <div class="course-card-glow"></div>
+                    <div class="course-card-border-anim"></div>
+                    <div class="course-card-header">
+                        <div class="course-card-icon">
+                            <i class="fas fa-crosshairs"></i>
+                            <span class="course-icon-ring"></span>
+                        </div>
+                        <div class="course-card-header-text">
+                            <div class="course-card-lang">
+                                <i class="fas fa-hashtag"></i> C# .NET
+                            </div>
+                            <div class="course-card-rating">
+                                <div class="course-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="course-rating-num">4.8</span>
+                                <span class="course-rating-count">(127)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="course-card-title">C# .NET External Cheat Development</h3>
+                    <p class="course-card-desc">The complete guide to building professional external game cheats using C# and .NET framework. From basics to deployment.</p>
+                    
+                
+
+                    <div class="course-card-modules">
+                        <div class="course-module">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>Aimbot Scripting</span>
+                        </div>
+                        <div class="course-module">
+                            <i class="fas fa-search"></i>
+                            <span>Finding Game Codes & Offsets</span>
+                        </div>
+                        <div class="course-module">
+                            <i class="fas fa-download"></i>
+                            <span>Memory Dumping Techniques</span>
+                        </div>
+                        <div class="course-module">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Player Location System</span>
+                        </div>
+                        <div class="course-module">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Building Control Panels</span>
+                        </div>
+                        <div class="course-module">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Anti-Detection Methods</span>
+                        </div>
+                    </div>
+
+                    <div class="course-progress-bar">
+                        <div class="course-progress-label">Course Completion Rate</div>
+                        <div class="course-progress-track">
+                            <div class="course-progress-fill" style="width: 94%"></div>
+                        </div>
+                        <span class="course-progress-pct">94% of students finish</span>
+                    </div>
+
+                    <div class="course-card-meta">
+                        <span class="course-meta-item"><i class="fas fa-play-circle"></i> 42 Lessons</span>
+                        <span class="course-meta-item"><i class="fas fa-clock"></i> 18+ Hours</span>
+                        <span class="course-meta-item"><i class="fas fa-signal"></i> Beginner → Pro</span>
+                        <span class="course-meta-item"><i class="fas fa-closed-captioning"></i> Subtitles</span>
+                    </div>
+                    <div class="course-card-footer">
+                        <div class="course-price">
+                            <span class="course-price-old">$79</span>
+                            <span class="course-price-current">$29</span>
+                            <span class="course-price-save">Save $50</span>
+                        </div>
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="course-enroll-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-unlock"></i> Enroll Now</span>
+                        </a>
+                    </div>
+                    <div class="course-card-students">
+                        <div class="course-avatars">
+                            <span class="course-avatar">F</span>
+                            <span class="course-avatar">H</span>
+                            <span class="course-avatar">A</span>
+                            <span class="course-avatar-more">+240</span>
+                        </div>
+                        <span class="course-students-text">243 students enrolled</span>
+                    </div>
+                    <div class="course-card-guarantee">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>30-Day Money-Back Guarantee</span>
+                    </div>
+                </div>
+
+                <!-- Course 2: C# Internal -->
+                <div class="course-card course-card--cyan">
+                    <div class="course-card-shimmer"></div>
+                    <div class="course-card-badge course-badge-pro"><i class="fas fa-bolt"></i> ADVANCED</div>
+                   
+                    <div class="course-card-glow course-glow-cyan"></div>
+                    <div class="course-card-border-anim course-border-cyan"></div>
+                    <div class="course-card-header">
+                        <div class="course-card-icon course-icon-cyan">
+                            <i class="fas fa-microchip"></i>
+                            <span class="course-icon-ring course-ring-cyan"></span>
+                        </div>
+                        <div class="course-card-header-text">
+                            <div class="course-card-lang">
+                                <i class="fas fa-hashtag"></i> C# Internal
+                            </div>
+                            <div class="course-card-rating">
+                                <div class="course-stars course-stars-cyan">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="course-rating-num">4.9</span>
+                                <span class="course-rating-count">(98)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="course-card-title">C# Internal Cheat Engineering</h3>
+                    <p class="course-card-desc">Deep dive into internal cheat development — inject directly into game processes and build advanced features.</p>
+                    
+                
+
+                    <div class="course-card-modules">
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-syringe"></i>
+                            <span>DLL Injection & Hooking</span>
+                        </div>
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-plane"></i>
+                            <span>Fly Hack Development</span>
+                        </div>
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-eye"></i>
+                            <span>ESP & Wallhack Systems</span>
+                        </div>
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>World-to-Screen & Location</span>
+                        </div>
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>Internal Aimbot Engine</span>
+                        </div>
+                        <div class="course-module course-module-cyan">
+                            <i class="fas fa-ghost"></i>
+                            <span>Stealth & Anti-Cheat Bypass</span>
+                        </div>
+                    </div>
+
+                    <div class="course-progress-bar">
+                        <div class="course-progress-label">Course Completion Rate</div>
+                        <div class="course-progress-track">
+                            <div class="course-progress-fill course-progress-cyan" style="width: 91%"></div>
+                        </div>
+                        <span class="course-progress-pct">91% of students finish</span>
+                    </div>
+
+                    <div class="course-card-meta">
+                        <span class="course-meta-item"><i class="fas fa-play-circle"></i> 56 Lessons</span>
+                        <span class="course-meta-item"><i class="fas fa-clock"></i> 24+ Hours</span>
+                        <span class="course-meta-item"><i class="fas fa-signal"></i> Intermediate → Elite</span>
+                        <span class="course-meta-item"><i class="fas fa-closed-captioning"></i> Subtitles</span>
+                    </div>
+                    <div class="course-card-footer">
+                        <div class="course-price">
+                            <span class="course-price-old">$99</span>
+                            <span class="course-price-current course-price-cyan">$39</span>
+                            <span class="course-price-save course-save-cyan">Save $60</span>
+                        </div>
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="course-enroll-btn course-enroll-cyan">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-unlock"></i> Enroll Now</span>
+                        </a>
+                    </div>
+                    <div class="course-card-students">
+                        <div class="course-avatars">
+                            <span class="course-avatar course-avatar-cyan">Z</span>
+                            <span class="course-avatar course-avatar-cyan">R</span>
+                            <span class="course-avatar course-avatar-cyan">S</span>
+                            <span class="course-avatar-more">+180</span>
+                        </div>
+                        <span class="course-students-text">183 students enrolled</span>
+                    </div>
+                    <div class="course-card-guarantee course-guarantee-cyan">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>30-Day Money-Back Guarantee</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Perks -->
+            <div class="courses-perks">
+                <div class="courses-perk">
+                    <div class="courses-perk-icon"><i class="fas fa-infinity"></i></div>
+                    <h4>Lifetime Access</h4>
+                    <p>Buy once, learn forever. All future updates included.</p>
+                </div>
+                <div class="courses-perk">
+                    <div class="courses-perk-icon"><i class="fas fa-headset"></i></div>
+                    <h4>Private Discord</h4>
+                    <p>Get direct help from instructors in exclusive channels.</p>
+                </div>
+                <div class="courses-perk">
+                    <div class="courses-perk-icon"><i class="fas fa-code-branch"></i></div>
+                    <h4>Source Code</h4>
+                    <p>Full source code for every project and module included.</p>
+                </div>
+                <div class="courses-perk">
+                    <div class="courses-perk-icon"><i class="fas fa-certificate"></i></div>
+                    <h4>Certificate</h4>
+                    <p>Earn a Script Kittens verified completion certificate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">ABOUT US</span>
+                    <h2 class="section-title">Who We <span class="text-gradient">Are</span></h2>
+                    <p class="about-text">
+                        <strong>Script Kittens</strong> is a gaming tools studio built by gamers, for gamers. 
+                        We craft premium Free Fire tools, mods, and utilities that give players the edge 
+                        they need — clean, reliable, and always ahead of the curve.
+                    </p>
+                    <p class="about-text">
+                        What started as a solo passion project by <strong>Furqan</strong> has grown into a 
+                        tight-knit crew of developers, designers, and community builders united by one mission: 
+                        making gaming better for everyone.
+                    </p>
+                    <div class="about-stats-row">
+                        <div class="about-stat">
+                            <span class="about-stat__number">10K+</span>
+                            <span class="about-stat__label">Active Users</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat__number">50+</span>
+                            <span class="about-stat__label">Tools Built</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat__number">24/7</span>
+                            <span class="about-stat__label">Community</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-founder">
+                    <div class="about-founder__image">
+                        <img src="https://files.catbox.moe/f7mmfi.jpg" alt="Furqan — Founder of Script Kittens" loading="lazy">
+                        <div class="about-founder__glow"></div>
+                    </div>
+                    <div class="about-founder__caption">
+                        <span class="about-founder__tag">Founder</span>
+                        <h3 class="about-founder__name">Furqan</h3>
+                        <p class="about-founder__role">Lead Developer & Visionary</p>
+                        <div class="about-founder__socials">
+                            <a href="https://discord.gg/AqkdsPMU7M" target="_blank"><i class="fab fa-discord"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="section-container">
+            <div class="team-header">
+                <span class="team-overline">The Team</span>
+                <h2 class="team-headline">Meet the people<br>behind <span class="team-headline-em">Script Kittens</span></h2>
+                <p class="team-sub">We're a squad of passionate gamers, developers, and community builders.</p>
+            </div>
+
+            <!-- Leadership Row -->
+            <div class="team-grid team-grid--lead">
+                <div class="team-member">
+                    <div class="team-member__photo">
+                        <img src="https://files.catbox.moe/kkrw1e.png" alt="1Shot" loading="lazy">
+                        
+                    </div>
+                    <div class="team-member__info">
+                        <span class="team-member__tag">Founder</span>
+                        <h3 class="team-member__name">1Shot</h3>
+                        <span class="team-member__role">Chief Consecutive Officer</span>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member__photo">
+                        <img src="https://files.catbox.moe/bto1yh.png" alt="Hassan" loading="lazy">
+                       
+                    </div>
+                    <div class="team-member__info">
+                        <span class="team-member__tag">Co-Founder</span>
+                        <h3 class="team-member__name">Hassan</h3>
+                        <span class="team-member__role">Server Owner</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Team Row -->
+            <div class="team-grid team-grid--core">
+                <div class="team-member team-member--sm">
+                    <div class="team-member__photo">
+                        <img src="https://files.catbox.moe/btnwhr.png" alt="Rithu Kishan" loading="lazy">
+                    </div>
+                    <div class="team-member__info">
+                        <h3 class="team-member__name">Rithu Kishan</h3>
+                        <span class="team-member__role">Manager</span>
+                    </div>
+                </div>
+
+                <div class="team-member team-member--sm">
+                    <div class="team-member__photo">
+                        <img src="https://files.catbox.moe/5m5uhm.png" alt="Adil" loading="lazy">
+                    </div>
+                    <div class="team-member__info">
+                        <h3 class="team-member__name">Adil</h3>
+                        <span class="team-member__role">Bot Manager</span>
+                    </div>
+                </div>
+
+                <div class="team-member team-member--sm">
+                    <div class="team-member__photo">
+                        <img src="https://files.catbox.moe/6hu4po.png" alt="Zen" loading="lazy">
+                    </div>
+                    <div class="team-member__info">
+                        <h3 class="team-member__name">Zen</h3>
+                        <span class="team-member__role">Junior Developer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exclusive Members -->
+            <div class="team-exclusive">
+                <div class="team-exclusive__divider">
+                    <span class="team-exclusive__label">Exclusive Members</span>
+                </div>
+                <div class="team-exclusive__row">
+                    <div class="team-exclusive__member">
+                        <div class="team-exclusive__avatar">
+                            <img src="https://files.catbox.moe/jsaycj.png" alt="Saad" loading="lazy">
+                        </div>
+                        <span class="team-exclusive__name">Saad</span>
+                    </div>
+                    <div class="team-exclusive__member">
+                        <div class="team-exclusive__avatar">
+                            <img src="https://files.catbox.moe/xmktpc.jpg" alt="Tayyab" loading="lazy">
+                        </div>
+                        <span class="team-exclusive__name">Tayyab</span>
+                    </div>
+                    <div class="team-exclusive__member">
+                        <div class="team-exclusive__avatar">
+                            <img src="https://files.catbox.moe/g9y3n9.jpg" alt="Bilal" loading="lazy">
+                        </div>
+                        <span class="team-exclusive__name">Bilal</span>
+                    </div>
+                    <div class="team-exclusive__member">
+                        <div class="team-exclusive__avatar">
+                            <img src="https://files.catbox.moe/j355rq.jpg" alt="Masoom" loading="lazy">
+                        </div>
+                        <span class="team-exclusive__name">Masoom</span>
+                    </div>
+                    <div class="team-exclusive__member">
+                        <div class="team-exclusive__avatar">
+                            <img src="https://files.catbox.moe/srcr25.gif" alt="Fahad" loading="lazy">
+                        </div>
+                        <span class="team-exclusive__name">Fahad</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="cta-box">
+                <div class="cta-3d-element">
+                    <div class="cta-icon-container">
+                        <div class="cta-floating-icon">
+                            <span class="floating-discord-icon"><i class="fab fa-discord"></i></span>
+                            <div class="cta-pulse-rings">
+                                <div class="cta-ring"></div>
+                                <div class="cta-ring"></div>
+                                <div class="cta-ring"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cta-content">
+                    <h2>Ready to <span class="text-gradient">Dominate?</span></h2>
+                    <p>Join thousands of gamers who trust Script Kittens.</p>
+                    <div class="cta-buttons">
+                        <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="btn-primary large">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fab fa-discord"></i> Join Our Discord</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-cards">
+                <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="contact-card">
+                    <i class="fab fa-discord"></i>
+                    <h4>Discord</h4>
+                    <p>Join our community</p>
+                </a>
+                <a href="#" class="contact-card">
+                    <i class="fab fa-telegram"></i>
+                    <h4>Telegram</h4>
+                    <p>Quick support</p>
+                </a>
+                <a href="mailto:support@scriptkittens.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>support@scriptkittens.com</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer — Professional dark glass with lighting & animations (same as cheats) -->
+    <footer class="footer-pro">
+        <div class="footer-pro-bg">
+            <div class="footer-pro-gradient"></div>
+            <div class="footer-pro-grid"></div>
+            <div class="footer-pro-glow footer-pro-glow-1"></div>
+            <div class="footer-pro-glow footer-pro-glow-2"></div>
+            <div class="footer-pro-glow footer-pro-glow-3"></div>
+            <div class="footer-pro-line footer-pro-line-1"></div>
+            <div class="footer-pro-line footer-pro-line-2"></div>
+        </div>
+
+        <div class="footer-pro-main">
+            <div class="footer-pro-container">
+                <div class="footer-pro-glass">
+                    <div class="footer-pro-grid-inner">
+                        <div class="footer-pro-brand">
+                            <a href="index.html" class="footer-pro-brand-link">
+                                <div class="footer-pro-brand-text">
+                                    <span class="footer-pro-brand-name">Script<span class="footer-pro-brand-accent">Kittens</span></span>
+                                    <span class="footer-pro-tagline">Elite Gaming Tools Studio</span>
+                                </div>
+                            </a>
+                            <p class="footer-pro-desc">Crafting premium gaming tools and experiences for the next generation. Innovation meets excellence.</p>
+                            <div class="footer-pro-status">
+                                <span class="footer-pro-status-dot"></span>
+                                <span>All Systems Operational</span>
+                            </div>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Products</span>
+                            <a href="#products">Premium Cheats</a>
+                            <a href="#features">Advanced Features</a>
+                            <a href="#api">API Access</a>
+                            <a href="#courses">Training Courses</a>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Company</span>
+                            <a href="#about">About Us</a>
+                            <a href="#team">Our Team</a>
+                            <a href="#careers">Careers</a>
+                            <a href="#blog">Blog</a>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Support</span>
+                            <a href="#docs">Documentation</a>
+                            <a href="#faq">FAQ</a>
+                            <a href="#contact">Contact</a>
+                            <a href="#status">System Status</a>
+                        </div>
+                        <div class="footer-pro-col footer-pro-contact">
+                            <span class="footer-pro-label">Get in touch</span>
+                            <a href="mailto:contact@scriptkittens.com" class="footer-pro-email">contact@scriptkittens.com</a>
+                            <div class="footer-pro-socials">
+                                <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="footer-pro-social" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-pro-marquee">
+            <div class="footer-pro-marquee-inner">
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+            </div>
+            <div class="footer-pro-marquee-glow"></div>
+        </div>
+
+        <div class="footer-pro-bottom">
+            <div class="footer-pro-bottom-glass">
+                <div class="footer-pro-bottom-inner">
+                    <span class="footer-pro-copy">© 2026 Script Kittens. All rights reserved.</span>
+                    <div class="footer-pro-legal">
+                        <a href="#privacy">Privacy Policy</a>
+                        <span class="footer-pro-legal-dot"></span>
+                        <a href="#terms">Terms of Service</a>
+                        <span class="footer-pro-legal-dot"></span>
+                        <a href="#cookies">Cookie Policy</a>
+                    </div>
+                    <div class="footer-pro-tags">
+                        <span class="footer-pro-tag">#GAMING</span>
+                        <span class="footer-pro-tag">#FREEFIRE</span>
+                        <span class="footer-pro-tag">#TOOLS</span>
+                        <span class="footer-pro-tag">#COMMUNITY</span>
+                        <span class="footer-pro-tag">#SCRIPTKITTENS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay" id="pageTransition">
+        <div class="page-transition-inner">
+            <div class="pt-loader-letters">
+                <span class="pt-loader-letter" data-letter="S">S</span>
+                <span class="pt-loader-letter" data-letter="C">C</span>
+                <span class="pt-loader-letter" data-letter="R">R</span>
+                <span class="pt-loader-letter" data-letter="I">I</span>
+                <span class="pt-loader-letter" data-letter="P">P</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-space"></span>
+                <span class="pt-loader-letter" data-letter="K">K</span>
+                <span class="pt-loader-letter" data-letter="I">I</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-letter" data-letter="E">E</span>
+                <span class="pt-loader-letter" data-letter="N">N</span>
+                <span class="pt-loader-letter" data-letter="S">S</span>
+            </div>
+            <div class="pt-subtext">
+                <span class="pt-sub-line"></span>
+                <span class="pt-sub-label">LOADING VAULT</span>
+                <span class="pt-sub-line"></span>
+            </div>
+            <div class="pt-bar-wrap">
+                <div class="pt-bar-track">
+                    <div class="pt-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=42.2"></script>
+</body>
+</html>

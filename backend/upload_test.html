@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script Kittens - Upload Test Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f, #1a1a2e);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #00f0ff, #8f00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(143, 0, 255, 0.5);
+        }
+        
+        .upload-section {
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00f0ff;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #00f0ff;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .file-input {
+            margin-bottom: 20px;
+        }
+        
+        .file-input input[type="file"] {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #8f00ff, #00f0ff);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .file-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(143, 0, 255, 0.4);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #8f00ff, #00f0ff);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(143, 0, 255, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .response {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            display: none;
+        }
+        
+        .response.success {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+        
+        .response.error {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+        
+        .api-section {
+            margin-top: 40px;
+        }
+        
+        .api-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .api-btn:hover {
+            background: rgba(0, 240, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .response-content {
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Script Kittens Upload Test</h1>
+        
+        <!-- Upload Form -->
+        <div class="upload-section">
+            <h2>📤 Upload File/Project</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Enter a descriptive title...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" placeholder="What does this code/project do?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author (optional)</label>
+                    <input type="text" id="author" name="author" placeholder="Your name...">
+                </div>
+                
+                <div class="form-group file-input">
+                    <label for="file" class="file-label">📁 Choose File (Max 50MB)</label>
+                    <input type="file" id="file" name="file" required>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    🚀 Upload to Vault
+                </button>
+            </form>
+            
+            <div id="response" class="response">
+                <div class="response-content"></div>
+            </div>
+        </div>
+        
+        <!-- API Test Section -->
+        <div class="api-section">
+            <h2>🔧 Test API Endpoints</h2>
+            <div>
+                <button class="api-btn" onclick="testAPI('/api/codes')">📋 Get Codes</button>
+                <button class="api-btn" onclick="testAPI('/api/projects')">📦 Get Projects</button>
+                <button class="api-btn" onclick="testAPI('/api/stats')">📊 Get Stats</button>
+                <button class="api-btn" onclick="testAPI('/api/search?q=python')">🔍 Search 'python'</button>
+            </div>
+            
+            <div id="apiResponse" class="response">
+                <div class="response-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById('file');
+            const submitBtn = document.getElementById('submitBtn');
+            const responseDiv = document.getElementById('response');
+            
+            if (!fileInput.files[0]) {
+                showResponse('error', 'Please select a file to upload');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            
+            // Check file size (50MB limit)
+            if (file.size > 50 * 1024 * 1024) {
+                showResponse('error', 'File size exceeds 50MB limit');
+                return;
+            }
+            
+            formData.append('file', file);
+            formData.append('title', document.getElementById('title').value);
+            formData.append('description', document.getElementById('description').value);
+            formData.append('author', document.getElementById('author').value);
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Uploading...';
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                showResponse(result.status, result.message || 'Upload completed');
+                
+                if (result.status === 'success') {
+                    // Clear form
+                    document.getElementById('uploadForm').reset();
+                    // Show success info
+                    showResponse('success', `✅ ${result.title} uploaded successfully!\\n📁 Size: ${formatFileSize(result.file_size)}\\n📂 Category: ${result.category}\\n💻 Language: ${result.language}`);
+                }
+                
+            } catch (error) {
+                showResponse('error', `Upload failed: ${error.message}`);
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = '🚀 Upload to Vault';
+            }
+        });
+        
+        // Handle file selection
+        document.getElementById('file').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const label = document.querySelector('.file-label');
+            
+            if (file) {
+                const fileName = file.name.length > 20 ? file.name.substring(0, 17) + '...' : file.name;
+                const fileSize = formatFileSize(file.size);
+                label.textContent = `📁 ${fileName} (${fileSize})`;
+            }
+        });
+        
+        // API testing function
+        async function testAPI(endpoint) {
+            const apiResponse = document.getElementById('apiResponse');
+            const responseContent = apiResponse.querySelector('.response-content');
+            
+            try {
+                const response = await fetch(endpoint);
+                const result = await response.json();
+                
+                responseContent.textContent = JSON.stringify(result, null, 2);
+                apiResponse.style.display = 'block';
+                apiResponse.className = 'response success';
+                
+            } catch (error) {
+                responseContent.textContent = `Error: ${error.message}`;
+                apiResponse.style.display = 'block';
+                apiResponse.className = 'response error';
+            }
+        }
+        
+        // Helper functions
+        function showResponse(status, message) {
+            const responseDiv = document.getElementById('response');
+            const responseContent = responseDiv.querySelector('.response-content');
+            
+            responseDiv.style.display = 'block';
+            responseDiv.className = `response ${status}`;
+            responseContent.textContent = message;
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>

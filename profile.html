@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - Legendary Edition</title>
+    <link rel="stylesheet" href="profile.css?v=4.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="profile-page">
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-dot">✦</div>
+    <div class="cursor-outline"></div>
+    
+    <!-- Animated Background Layers -->
+    <div class="bg-layer-1"></div>
+    <div class="bg-layer-2"></div>
+    <div class="bg-layer-3"></div>
+    
+    <!-- Floating Orbs -->
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+    
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+    
+    <!-- Scan Line Effect -->
+    <div class="scan-line"></div>
+    
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">
+        <div class="btn-bg"></div>
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Home</span>
+        <div class="btn-shine"></div>
+    </a>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <!-- Banner -->
+            <div class="profile-banner">
+                <div class="banner-gradient"></div>
+                <div class="banner-waves"></div>
+                <button class="edit-banner-btn" id="editBannerBtn">
+                    <i class="fas fa-camera"></i>
+                    <span>Change Banner</span>
+                </button>
+            </div>
+            
+            <!-- Avatar & Info -->
+            <div class="profile-top">
+                <div class="avatar-container">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-ring"></div>
+                    <img src="https://files.catbox.moe/f7mmfi.jpg" alt="Profile" id="profileAvatar" class="avatar-img">
+                    <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                    <button class="edit-avatar-btn" id="editAvatarBtn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <div class="avatar-status online">
+                        <span class="pulse-ring"></span>
+                    </div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profileNameDisplay">Furqan</h1>
+                    <p class="profile-username" id="profileUsernameDisplay">@furqan_dev</p>
+                    <div class="profile-badges">
+                        <span class="badge premium">
+                            <i class="fas fa-crown"></i>
+                            <span>Premium</span>
+                        </span>
+                        <span class="badge verified">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified</span>
+                        </span>
+                        <span class="badge founder">
+                            <i class="fas fa-star"></i>
+                            <span>Founder</span>
+                        </span>
+                    </div>
+                    <button class="status-selector" id="statusSelector">
+                        <i class="fas fa-circle status-dot"></i>
+                        <span id="currentStatus">Available</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-value" data-target="1247">0</div>
+                    <div class="stat-label">Points</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-value" data-target="89">0</div>
+                    <div class="stat-label">Achievements</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value" data-target="342">0</div>
+                    <div class="stat-label">Followers</div>
+                    <div class="stat-glow"></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-value" data-target="98">0</div>
+                    <div class="stat-label">Level</div>
+                    <div class="stat-glow"></div>
+                </div>
+            </div>
+            
+            <!-- About Me Section -->
+            <div class="about-me-section">
+                <div class="about-me-header">
+                    <h3>About Me</h3>
+                    <button class="edit-about-btn" id="editAboutBtn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="about-me-content">
+                    <p id="aboutMeText">Founder & Developer | Building amazing experiences with cutting-edge technology. Passionate about creating innovative solutions and pushing the boundaries of what's possible.</p>
+                </div>
+                <div class="about-me-details">
+                    <div class="detail-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Member since <strong>January 2024</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>San Francisco, CA</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-link"></i>
+                        <a href="https://furqan.dev" target="_blank"><strong>furqan.dev</strong></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Settings</span>
+                </div>
+                
+                <nav class="nav-menu">
+                    <button class="nav-item active" data-tab="general">
+                        <div class="nav-icon"><i class="fas fa-user"></i></div>
+                        <span>General</span>
+                        <div class="nav-glow"></div>
+                    </button>
+                    <button class="nav-item" data-tab="account">
+                        <div class="nav-icon"><i class="fas fa-cog"></i></div>
+                        <span>Account</span>
+                        <div class="nav-glow"></div>
+                    </button>
+                    <button class="nav-item" data-tab="privacy">
+                        <div class="nav-icon"><i class="fas fa-shield-alt"></i></div>
+                        <span>Privacy</span>
+                        <div class="nav-glow"></div>
+                    </button>
+                    <button class="nav-item" data-tab="notifications">
+                        <div class="nav-icon"><i class="fas fa-bell"></i></div>
+                        <span>Notifications</span>
+                        <div class="nav-glow"></div>
+                    </button>
+                    <button class="nav-item" data-tab="security">
+                        <div class="nav-icon"><i class="fas fa-lock"></i></div>
+                        <span>Security</span>
+                        <div class="nav-glow"></div>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                
+                <!-- General Tab -->
+                <div class="tab-content active" id="general-tab">
+                    <div class="tab-header">
+                        <h2>General Information</h2>
+                        <p>Manage your personal information and profile details</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-user"></i> Display Name</label>
+                                <input type="text" id="displayName" value="Furqan" placeholder="Enter your display name">
+                                <div class="input-glow"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><i class="fas fa-at"></i> Username</label>
+                                <input type="text" id="username" value="furqan_dev" placeholder="Enter your username">
+                                <div class="input-glow"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" value="furqan@example.com" placeholder="Enter your email">
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-align-left"></i> Bio</label>
+                            <textarea id="bio" rows="4" placeholder="Tell us about yourself...">Founder & Developer | Building amazing experiences with cutting-edge technology</textarea>
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                                <input type="text" id="location" value="San Francisco, CA" placeholder="Enter your location">
+                                <div class="input-glow"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label><i class="fas fa-globe"></i> Website</label>
+                                <input type="url" id="website" value="https://furqan.dev" placeholder="Enter your website">
+                                <div class="input-glow"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" id="saveGeneralBtn">
+                                <span class="btn-content">
+                                    <i class="fas fa-save"></i>
+                                    <span>Save Changes</span>
+                                </span>
+                                <div class="btn-particles"></div>
+                            </button>
+                            <button class="btn-secondary" id="cancelGeneralBtn">
+                                <i class="fas fa-times"></i>
+                                <span>Cancel</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Tab -->
+                <div class="tab-content" id="account-tab">
+                    <div class="tab-header">
+                        <h2>Account Settings</h2>
+                        <p>Manage your account security and password</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="input-group">
+                            <label><i class="fas fa-lock"></i> Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-key"></i> New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password">
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Password Strength</span>
+                            </div>
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                            <div class="input-glow"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" id="updatePasswordBtn">
+                                <span class="btn-content">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Update Password</span>
+                                </span>
+                                <div class="btn-particles"></div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <div class="danger-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Danger Zone</h3>
+                        </div>
+                        <p>Once you delete your account, there is no going back. Please be certain.</p>
+                        <button class="btn-danger" id="deleteAccountBtn">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Delete Account</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Privacy Tab -->
+                <div class="tab-content" id="privacy-tab">
+                    <div class="tab-header">
+                        <h2>Privacy Settings</h2>
+                        <p>Control your privacy and data sharing preferences</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-eye"></i>
+                                    <div>
+                                        <h4>Profile Visibility</h4>
+                                        <p>Make your profile visible to everyone</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="profileVisibility">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-circle"></i>
+                                    <div>
+                                        <h4>Show Online Status</h4>
+                                        <p>Let others see when you're online</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="onlineStatus">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <div>
+                                        <h4>Activity Status</h4>
+                                        <p>Share your activity with others</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" data-setting="activityStatus">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-search"></i>
+                                    <div>
+                                        <h4>Search Engine Indexing</h4>
+                                        <p>Allow search engines to index your profile</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="searchIndexing">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-content" id="notifications-tab">
+                    <div class="tab-header">
+                        <h2>Notification Preferences</h2>
+                        <p>Choose how you want to be notified</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <h4>Email Notifications</h4>
+                                        <p>Receive notifications via email</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="emailNotif">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>
+                                        <h4>Push Notifications</h4>
+                                        <p>Receive push notifications on your device</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="pushNotif">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-volume-up"></i>
+                                    <div>
+                                        <h4>Sound Effects</h4>
+                                        <p>Play sound for notifications</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" data-setting="soundEffects">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-desktop"></i>
+                                    <div>
+                                        <h4>Desktop Notifications</h4>
+                                        <p>Show notifications on your desktop</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="desktopNotif">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-content" id="security-tab">
+                    <div class="tab-header">
+                        <h2>Security</h2>
+                        <p>Protect your account with advanced security features</p>
+                    </div>
+                    
+                    <div class="form-container">
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>
+                                        <h4>Two-Factor Authentication</h4>
+                                        <p>Add an extra layer of security to your account</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" data-setting="twoFactor">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-bell"></i>
+                                    <div>
+                                        <h4>Login Alerts</h4>
+                                        <p>Get notified of new login attempts</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="loginAlerts">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <i class="fas fa-history"></i>
+                                    <div>
+                                        <h4>Session History</h4>
+                                        <p>Track your login history and active sessions</p>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked data-setting="sessionHistory">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn-primary" id="updateSecurityBtn">
+                                <span class="btn-content">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Update Security</span>
+                                </span>
+                                <div class="btn-particles"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Dropdown -->
+    <div class="status-dropdown" id="statusDropdown">
+        <button class="status-option" data-status="Available">
+            <i class="fas fa-circle" style="color: #10b981;"></i>
+            <span>Available</span>
+        </button>
+        <button class="status-option" data-status="Busy">
+            <i class="fas fa-circle" style="color: #ef4444;"></i>
+            <span>Busy</span>
+        </button>
+        <button class="status-option" data-status="Away">
+            <i class="fas fa-circle" style="color: #f59e0b;"></i>
+            <span>Away</span>
+        </button>
+        <button class="status-option" data-status="Do Not Disturb">
+            <i class="fas fa-minus-circle" style="color: #dc2626;"></i>
+            <span>Do Not Disturb</span>
+        </button>
+        <button class="status-option" data-status="Invisible">
+            <i class="fas fa-circle" style="color: #6b7280;"></i>
+            <span>Invisible</span>
+        </button>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

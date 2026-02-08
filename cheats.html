@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Cheats Vault | Script Kittens</title>
+    <meta name="description" content="Browse, upload, and download free codes and projects from the Script Kittens community.">
+    <link rel="stylesheet" href="cheats.css?v=43.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.1/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+<body>
+    <!-- Preloader - Text Animation -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="text-loader">
+                <div class="loader-letters">
+                    <span class="loader-letter" data-letter="S">S</span>
+                    <span class="loader-letter" data-letter="C">C</span>
+                    <span class="loader-letter" data-letter="R">R</span>
+                    <span class="loader-letter" data-letter="I">I</span>
+                    <span class="loader-letter" data-letter="P">P</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-space"></span>
+                    <span class="loader-letter" data-letter="K">K</span>
+                    <span class="loader-letter" data-letter="I">I</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-letter" data-letter="T">T</span>
+                    <span class="loader-letter" data-letter="E">E</span>
+                    <span class="loader-letter" data-letter="N">N</span>
+                    <span class="loader-letter" data-letter="S">S</span>
+                </div>
+                <div class="loader-subtext">
+                    <span class="loader-sub-line"></span>
+                    <span class="loader-sub-label">INITIALIZING</span>
+                    <span class="loader-sub-line"></span>
+                </div>
+                <div class="loader-percentage">
+                    <span class="percentage-value">0</span>
+                    <span class="percentage-symbol">%</span>
+                </div>
+                <div class="loader-bar-wrap">
+                    <div class="loader-bar-track">
+                        <div class="loader-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Transition Overlay (for back navigation) -->
+    <div class="page-transition-overlay" id="pageTransition">
+        <div class="page-transition-inner">
+            <div class="pt-loader-letters">
+                <span class="pt-loader-letter" data-letter="S">S</span>
+                <span class="pt-loader-letter" data-letter="C">C</span>
+                <span class="pt-loader-letter" data-letter="R">R</span>
+                <span class="pt-loader-letter" data-letter="I">I</span>
+                <span class="pt-loader-letter" data-letter="P">P</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-space"></span>
+                <span class="pt-loader-letter" data-letter="K">K</span>
+                <span class="pt-loader-letter" data-letter="I">I</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-letter" data-letter="T">T</span>
+                <span class="pt-loader-letter" data-letter="E">E</span>
+                <span class="pt-loader-letter" data-letter="N">N</span>
+                <span class="pt-loader-letter" data-letter="S">S</span>
+            </div>
+            <div class="pt-subtext">
+                <span class="pt-sub-line"></span>
+                <span class="pt-sub-label">RETURNING HOME</span>
+                <span class="pt-sub-line"></span>
+            </div>
+            <div class="pt-bar-wrap">
+                <div class="pt-bar-track">
+                    <div class="pt-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Background -->
+    <div class="cheats-bg">
+        <div class="cheats-bg-gradient"></div>
+        <div class="cheats-bg-grid"></div>
+        <div class="cheats-bg-glow cheats-bg-glow-1"></div>
+        <div class="cheats-bg-glow cheats-bg-glow-2"></div>
+        <div class="cheats-bg-glow cheats-bg-glow-3"></div>
+        <div class="cheats-fantasy-orbs">
+            <div class="cheats-orb cheats-orb-1"></div>
+            <div class="cheats-orb cheats-orb-2"></div>
+            <div class="cheats-orb cheats-orb-3"></div>
+            <div class="cheats-orb cheats-orb-4"></div>
+            <div class="cheats-orb cheats-orb-5"></div>
+        </div>
+        <canvas id="particleCanvas" class="cheats-particles"></canvas>
+    </div>
+
+    <!-- 3D Container -->
+    <div id="three-container"></div>
+
+    <!-- Floating Anime GIFs -->
+    <div class="floating-anime-gifs">
+        <div class="anime-gif gif-1">
+            <img src="https://i.postimg.cc/9X67jX22/Ghastly.gif" alt="" loading="lazy">
+        </div>
+        <div class="anime-gif gif-4">
+            <img src="https://i.postimg.cc/wxn0bsjL/download-(3).gif" alt="" loading="lazy">
+        </div>
+    </div>
+
+    <!-- Fantasy Orbs -->
+    <div class="fantasy-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="cheats-header" id="cheatsHeader">
+        <a href="index.html" class="cheats-back" id="backToMain">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back</span>
+        </a>
+        <div class="cheats-brand">
+            <div class="cheats-brand-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <span class="cheats-brand-name">SCRIPT <span class="gradient">KITTENS</span></span>
+        </div>
+        <div class="cheats-header-actions">
+            <button class="cheats-upload-btn" id="uploadBtn">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Upload</span>
+            </button>
+            <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="cheats-discord-btn">
+                <i class="fab fa-discord"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="cheats-hero">
+        <div class="cheats-hero-inner">
+            <div class="cheats-hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>COMMUNITY POWERED</span>
+            </div>
+            <h1 class="cheats-hero-title">
+                <span class="hero-line-1 title-line"><span class="word">FREE CHEATS</span></span>
+                <span class="hero-line-2 title-line"><span class="word text-gradient-cyan">VAULT</span></span>
+            </h1>
+            <p class="cheats-hero-tagline animated-gradient">BROWSE · UPLOAD · SHARE</p>
+            <p class="cheats-hero-desc">Browse, upload, and download community scripts, tools, and projects — all free, all open source.</p>
+
+            <!-- Stats Strip -->
+            <div class="cheats-hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="2847">0</span>
+                    <span class="hero-stat-label">Downloads</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="127">0</span>
+                    <span class="hero-stat-label">Online Now</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="68">0</span>
+                    <span class="hero-stat-label">Scripts</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="24">0</span>
+                    <span class="hero-stat-label">Projects</span>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="cheats-hero-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search scripts, tools, projects..." id="searchInput">
+                <div class="search-shortcut">
+                    <kbd>Ctrl</kbd>
+                    <kbd>K</kbd>
+                </div>
+            </div>
+
+        
+    </section>
+
+    <!-- Main Content -->
+    <main class="cheats-main">
+        <!-- Tab Switcher + Filters -->
+        <div class="cheats-toolbar">
+            <div class="cheats-tabs">
+                <button class="cheats-tab active" data-tab="codes">
+                    <i class="fas fa-code"></i>
+                    <span>Scripts</span>
+                    <span class="cheats-tab-count">6</span>
+                </button>
+                <button class="cheats-tab" data-tab="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                    <span class="cheats-tab-count">4</span>
+                </button>
+                <button class="cheats-tab" data-tab="external">
+                    <i class="fas fa-terminal"></i>
+                    <span>Codes</span>
+                    <span class="cheats-tab-count">5</span>
+                </button>
+            </div>
+            <div class="cheats-filters">
+                <button class="cheats-filter-btn active" data-filter="all">All</button>
+                <button class="cheats-filter-btn" data-filter="python">Python</button>
+                <button class="cheats-filter-btn" data-filter="lua">Lua</button>
+                <button class="cheats-filter-btn" data-filter="javascript">JS</button>
+                <button class="cheats-filter-btn" data-filter="cpp">C++</button>
+                <button class="cheats-filter-btn" data-filter="csharp">C#</button>
+            </div>
+        </div>
+
+        <!-- Upload Modal -->
+        <div class="upload-modal" id="uploadModal">
+            <div class="upload-modal-overlay"></div>
+            <div class="upload-modal-content">
+                <div class="upload-modal-header">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Upload to Vault</h3>
+                    <button class="upload-modal-close" id="closeUploadModal"><i class="fas fa-times"></i></button>
+                </div>
+                <form class="upload-form" id="uploadForm">
+                    <div class="upload-form-group">
+                        <label>Title</label>
+                        <input type="text" placeholder="Enter a descriptive title..." id="uploadTitle" required>
+                    </div>
+                    <div class="upload-form-row">
+                        <div class="upload-form-group">
+                            <label>Category</label>
+                            <select id="uploadCategory">
+                                <option value="code">Code / Script</option>
+                                <option value="project">Full Project</option>
+                            </select>
+                        </div>
+                        <div class="upload-form-group">
+                            <label>Language</label>
+                            <select id="uploadLang">
+                                <option value="python">Python</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="lua">Lua</option>
+                                <option value="cpp">C++</option>
+                                <option value="csharp">C#</option>
+                                <option value="java">Java</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="upload-form-group">
+                        <label>Description</label>
+                        <textarea placeholder="What does this code/project do?" id="uploadDesc" rows="3"></textarea>
+                    </div>
+                    <div class="upload-dropzone" id="uploadDropzone">
+                        <div class="dropzone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <p>Drag & drop files here or <span>browse</span></p>
+                        <span class="upload-dropzone-hint">ZIP, PY, JS, LUA, CPP — Max 50MB</span>
+                        <input type="file" id="uploadFile" hidden>
+                    </div>
+                    <button type="submit" class="upload-submit-btn">
+                        <span class="btn-bg"></span>
+                        <span class="btn-content"><i class="fas fa-rocket"></i> Publish to Vault</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scripts Tab Content -->
+        <div class="cheats-panel active" id="panel-codes">
+            <div class="cheats-grid" id="codesGrid">
+                <!-- Code Card 1 -->
+                <div class="cheat-card" data-lang="python" data-title="Auto Headshot Script">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang python">
+                            <i class="fab fa-python"></i> Python
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Working
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">Auto Headshot Script</h3>
+                    <p class="cheat-card-desc">Advanced aim-assist script with configurable sensitivity and target acquisition parameters.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-shield-alt"></i> Anti-Detect</span>
+                        <span class="card-tag"><i class="fas fa-bolt"></i> Fast</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">1S</div>
+                            <span class="meta-author">1Shot</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 342</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v3.2</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 2d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Code Card 2 -->
+                <div class="cheat-card" data-lang="lua" data-title="ESP Wallhack Module">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang lua">
+                            <i class="fas fa-moon"></i> Lua
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Working
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">ESP Wallhack Module</h3>
+                    <p class="cheat-card-desc">Real-time player visibility overlay with distance indicators and health bars.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-eye"></i> Visual</span>
+                        <span class="card-tag"><i class="fas fa-sync"></i> Real-time</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">HA</div>
+                            <span class="meta-author">Hassan</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 218</span>
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v2.1</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 5d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Code Card 3 -->
+                <div class="cheat-card" data-lang="javascript" data-title="Diamond Generator Bot">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang javascript">
+                            <i class="fab fa-js-square"></i> JavaScript
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Working
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">Diamond Generator Bot</h3>
+                    <p class="cheat-card-desc">Automated resource farming bot with anti-detection proxy rotation system.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-gem"></i> Farming</span>
+                        <span class="card-tag"><i class="fas fa-shield-alt"></i> Proxy</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">FQ</div>
+                            <span class="meta-author">Furqan</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 589</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v5.0</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 1d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Code Card 4 -->
+                <div class="cheat-card" data-lang="python" data-title="Anti-Ban Shield v3">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang python">
+                            <i class="fab fa-python"></i> Python
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Working
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">Anti-Ban Shield v3</h3>
+                    <p class="cheat-card-desc">Multi-layer protection system that masks activity patterns and prevents detection.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-lock"></i> Security</span>
+                        <span class="card-tag"><i class="fas fa-user-shield"></i> Stealth</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">ZN</div>
+                            <span class="meta-author">Zen</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 421</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v3.0</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 3d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Code Card 5 -->
+                <div class="cheat-card" data-lang="cpp" data-title="Speed Hack Injector">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang cpp">
+                            <i class="fas fa-cogs"></i> C++
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot warning"></span> Beta
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">Speed Hack Injector</h3>
+                    <p class="cheat-card-desc">Memory-level speed modification tool with adjustable multiplier and safe mode.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-tachometer-alt"></i> Speed</span>
+                        <span class="card-tag"><i class="fas fa-memory"></i> Memory</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">AD</div>
+                            <span class="meta-author">Adil</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 156</span>
+                            <span><i class="fas fa-star"></i> 4.5</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v1.4</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 1w ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Code Card 6 -->
+                <div class="cheat-card" data-lang="lua" data-title="Auto Loot Collector">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang lua">
+                            <i class="fas fa-moon"></i> Lua
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Working
+                        </div>
+                    </div>
+                    <h3 class="cheat-card-title">Auto Loot Collector</h3>
+                    <p class="cheat-card-desc">Smart loot prioritization with auto-pickup for weapons, ammo, and healing items.</p>
+                    <div class="cheat-card-tags">
+                        <span class="card-tag"><i class="fas fa-box-open"></i> Loot</span>
+                        <span class="card-tag"><i class="fas fa-robot"></i> Auto</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">RT</div>
+                            <span class="meta-author">Rithu</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 267</span>
+                            <span><i class="fas fa-star"></i> 4.3</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v2.8</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 4d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- External Codes Tab Content -->
+        <div class="cheats-panel" id="panel-external">
+            <div class="external-upload">
+                <div class="external-upload-header">
+                    <div>
+                        <span class="external-upload-label">@Codes Community</span>
+                        <h3>Post External Codes</h3>
+                        <p>Share external scan/replace values. Add clear names and notes for safety.</p>
+                    </div>
+                    <div class="external-upload-badge">
+                        <span class="status-dot online"></span>
+                        All Systems Online
+                    </div>
+                </div>
+                <form class="external-upload-form" id="externalCodeForm">
+                    <div class="external-form-row">
+                        <div class="external-form-group">
+                            <label>Code Name</label>
+                            <input type="text" id="externalCodeName" placeholder="e.g. SNIPER SWITCH SAFE" required>
+                        </div>
+                        <div class="external-form-group">
+                            <label>Category</label>
+                            <select id="externalCodeCategory">
+                                <option value="aim">Aim / Assist</option>
+                                <option value="camera">Camera / View</option>
+                                <option value="wall">Wall / Visual</option>
+                                <option value="movement">Movement</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="external-form-row">
+                        <div class="external-form-group">
+                            <label>Scan Value</label>
+                            <textarea id="externalScanValue" rows="3" placeholder="Paste scan value (S)"></textarea>
+                        </div>
+                        <div class="external-form-group">
+                            <label>Replace Value</label>
+                            <textarea id="externalReplaceValue" rows="3" placeholder="Paste replace value (R)"></textarea>
+                        </div>
+                    </div>
+                    <div class="external-form-group">
+                        <label>Notes</label>
+                        <textarea id="externalCodeNotes" rows="3" placeholder="Notes, tested games, safety, etc."></textarea>
+                    </div>
+                    <button class="external-submit-btn" type="submit">
+                        <span class="btn-bg"></span>
+                        <span class="btn-content"><i class="fas fa-upload"></i> Publish External Code</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="external-grid" id="externalGrid">
+                <div class="external-card" data-title="SNIPER SWITCH SAFE" data-lang="external">
+                    <div class="external-card-top">
+                        <div class="external-card-title">SNIPER SWITCH SAFE</div>
+                        <div class="external-card-tag">ALL SERVER ✅</div>
+                    </div>
+                    <div class="external-card-body">
+                        <div class="external-block">
+                            <span class="external-block-label">S</span>
+                            <pre>3F 00 00 80 3E 00 00 00 00 04 00 00 00 00 00 80 3F 00 00 20 41 00 00 34 42 01 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3F</pre>
+                        </div>
+                        <div class="external-block">
+                            <span class="external-block-label">R</span>
+                            <pre>01 00 00 80 00 00 00 00 00 04 00 00 00 00 00 80 3F 00 00 20 41 00 00 34 42 01 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3F</pre>
+                        </div>
+                    </div>
+                    <div class="external-card-footer">
+                        <span class="external-meta"><i class="fas fa-shield-alt"></i> Safe Aimbot</span>
+                        <span class="external-meta"><i class="fas fa-gamepad"></i> 30 Games Tested</span>
+                    </div>
+                </div>
+
+                <div class="external-card" data-title="Camera Left" data-lang="external">
+                    <div class="external-card-top">
+                        <div class="external-card-title">Camera Left</div>
+                        <div class="external-card-tag">View Control</div>
+                    </div>
+                    <div class="external-card-body">
+                        <div class="external-block">
+                            <span class="external-block-label">S</span>
+                            <pre>00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 80 bf 00 00 00</pre>
+                        </div>
+                        <div class="external-block">
+                            <span class="external-block-label">R</span>
+                            <pre>00 00 00 00 00 80 40 00 00 00 00 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 80 bf 00 00 80 7f 00 00 80 7f 00 00 80 7f 00 00 80 ff</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="external-card" data-title="WALL HACK V" data-lang="external">
+                    <div class="external-card-top">
+                        <div class="external-card-title">WALL HACK V</div>
+                        <div class="external-card-tag">Visual</div>
+                    </div>
+                    <div class="external-card-body">
+                        <div class="external-block">
+                            <span class="external-block-label">S</span>
+                            <pre>3F AE 47 81 3F AE 47 81 3F AE 47 81 3F 00 1A B7 EE DC 3A 9F ED 30 00 4F E2 43 2A B0 EE EF 0A 60 F4 43 6A F0 EE 1C 00 8A E2 43 5A F0 EE 8F 0A 48 F4 43 2A F0 EE 43 7A B0 EE 8F 0A 40 F4 41 AA B0 EE FE 05 A0 E3 41 1A F0 EE 2C 00 8A E5 10</pre>
+                        </div>
+                        <div class="external-block">
+                            <span class="external-block-label">R</span>
+                            <pre>3F AE 47 81 3F AE 47 81 BF AE 47 81 3F AE 1A B7 EE DC 3A 9F ED 30 00 4F E2 43 2A B0 EE EF 0A 60 F4 43 6A F0 EE 1C 00 8A E2 43 5A F0 EE 8F 0A 48 F4 43 2A F0 EE 43 7A B0 EE 8F 0A 40 F4 41 AA B0 EE FE 05 A0 E3 41 1A F0 EE 2C 00 8A E5 10</pre>
+                        </div>
+                    </div>
+                    <div class="external-card-footer">
+                        <span class="external-meta"><i class="fas fa-bolt"></i> Safe Aimbot</span>
+                        <span class="external-meta"><i class="fas fa-shield-alt"></i> PK 30 Games Tested</span>
+                    </div>
+                </div>
+
+                <div class="external-card" data-title="Signature Block" data-lang="external">
+                    <div class="external-card-top">
+                        <div class="external-card-title">Signature Block</div>
+                        <div class="external-card-tag">Hex / Patch</div>
+                    </div>
+                    <div class="external-card-body">
+                        <div class="external-block">
+                            <span class="external-block-label">HEX</span>
+                            <pre>0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA5, 0x43</pre>
+                        </div>
+                        <div class="external-block">
+                            <span class="external-block-label">Flags</span>
+                            <pre>0xAB
+0xA7</pre>
+                        </div>
+                    </div>
+                    <div class="external-card-footer">
+                        <span class="external-meta"><i class="fas fa-user"></i> @Codes Community</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Tab Content -->
+        <div class="cheats-panel" id="panel-projects">
+            <div class="cheats-grid" id="projectsGrid">
+                <!-- Project Card 1 -->
+                <div class="cheat-card project-card" data-lang="python" data-title="SK Bot Framework">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang python">
+                            <i class="fab fa-python"></i> Python
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Stable
+                        </div>
+                    </div>
+                    <div class="project-badge"><i class="fas fa-folder-open"></i> Full Project</div>
+                    <h3 class="cheat-card-title">SK Bot Framework</h3>
+                    <p class="cheat-card-desc">Complete Discord bot framework with modular command system, auto-moderation, and gaming integrations.</p>
+                    <div class="project-stats-bar">
+                        <span><i class="fas fa-file-code"></i> 24 files</span>
+                        <span><i class="fas fa-database"></i> 3.2 MB</span>
+                        <span><i class="fas fa-code-branch"></i> 12 commits</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">FQ</div>
+                            <span class="meta-author">Furqan</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 892</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v4.1</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 6h ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download ZIP</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-code-branch"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="cheat-card project-card" data-lang="javascript" data-title="FF Toolkit Dashboard">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang javascript">
+                            <i class="fab fa-js-square"></i> JavaScript
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Stable
+                        </div>
+                    </div>
+                    <div class="project-badge"><i class="fas fa-folder-open"></i> Full Project</div>
+                    <h3 class="cheat-card-title">FF Toolkit Dashboard</h3>
+                    <p class="cheat-card-desc">Web-based control panel for managing all Script Kittens tools with real-time monitoring.</p>
+                    <div class="project-stats-bar">
+                        <span><i class="fas fa-file-code"></i> 18 files</span>
+                        <span><i class="fas fa-database"></i> 1.8 MB</span>
+                        <span><i class="fas fa-code-branch"></i> 8 commits</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">1S</div>
+                            <span class="meta-author">1Shot</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 445</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v2.3</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 2d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download ZIP</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-code-branch"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="cheat-card project-card" data-lang="python" data-title="Auto Farm Suite">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang python">
+                            <i class="fab fa-python"></i> Python
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot online"></span> Stable
+                        </div>
+                    </div>
+                    <div class="project-badge"><i class="fas fa-folder-open"></i> Full Project</div>
+                    <h3 class="cheat-card-title">Auto Farm Suite</h3>
+                    <p class="cheat-card-desc">Comprehensive automation suite with multi-account support, scheduling, and resource optimization.</p>
+                    <div class="project-stats-bar">
+                        <span><i class="fas fa-file-code"></i> 31 files</span>
+                        <span><i class="fas fa-database"></i> 5.1 MB</span>
+                        <span><i class="fas fa-code-branch"></i> 20 commits</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">HA</div>
+                            <span class="meta-author">Hassan</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 678</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v6.2</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 12h ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download ZIP</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-code-branch"></i></button>
+                    </div>
+                </div>
+
+                <!-- Project Card 4 -->
+                <div class="cheat-card project-card" data-lang="csharp" data-title="Memory Editor Pro">
+                    <div class="cheat-card-shimmer"></div>
+                    <div class="cheat-card-glow"></div>
+                    <div class="cheat-card-top">
+                        <div class="cheat-card-lang csharp">
+                            <i class="fas fa-hashtag"></i> C#
+                        </div>
+                        <div class="cheat-card-status">
+                            <span class="status-dot warning"></span> Beta
+                        </div>
+                    </div>
+                    <div class="project-badge"><i class="fas fa-folder-open"></i> Full Project</div>
+                    <h3 class="cheat-card-title">Memory Editor Pro</h3>
+                    <p class="cheat-card-desc">Windows desktop application for game memory inspection with pattern scanning and value freezing.</p>
+                    <div class="project-stats-bar">
+                        <span><i class="fas fa-file-code"></i> 42 files</span>
+                        <span><i class="fas fa-database"></i> 8.7 MB</span>
+                        <span><i class="fas fa-code-branch"></i> 34 commits</span>
+                    </div>
+                    <div class="cheat-card-meta">
+                        <div class="meta-left">
+                            <div class="meta-avatar">ZN</div>
+                            <span class="meta-author">Zen</span>
+                        </div>
+                        <div class="meta-right">
+                            <span><i class="fas fa-download"></i> 312</span>
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                    </div>
+                    <div class="cheat-card-footer">
+                        <span class="card-version">v1.8</span>
+                        <span class="card-time"><i class="fas fa-clock"></i> 5d ago</span>
+                    </div>
+                    <div class="cheat-card-actions">
+                        <button class="cheat-dl-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-content"><i class="fas fa-download"></i> Download ZIP</span>
+                        </button>
+                        <button class="cheat-preview-btn"><i class="fas fa-code-branch"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer — Professional dark glass with lighting & animations -->
+    <footer class="footer-pro">
+        <div class="footer-pro-bg">
+            <div class="footer-pro-gradient"></div>
+            <div class="footer-pro-grid"></div>
+            <div class="footer-pro-glow footer-pro-glow-1"></div>
+            <div class="footer-pro-glow footer-pro-glow-2"></div>
+            <div class="footer-pro-glow footer-pro-glow-3"></div>
+            <div class="footer-pro-line footer-pro-line-1"></div>
+            <div class="footer-pro-line footer-pro-line-2"></div>
+        </div>
+
+        <div class="footer-pro-main">
+            <div class="footer-pro-container">
+                <div class="footer-pro-glass">
+                    <div class="footer-pro-grid-inner">
+                        <div class="footer-pro-brand">
+                            <a href="index.html" class="footer-pro-brand-link">
+                                <div class="footer-pro-brand-text">
+                                    <span class="footer-pro-brand-name">Script<span class="footer-pro-brand-accent">Kittens</span></span>
+                                    <span class="footer-pro-tagline">Elite Gaming Tools Studio</span>
+                                </div>
+                            </a>
+                            <p class="footer-pro-desc">Crafting premium gaming tools and experiences for the next generation. Innovation meets excellence.</p>
+                            <div class="footer-pro-status">
+                                <span class="footer-pro-status-dot"></span>
+                                <span>All Systems Operational</span>
+                            </div>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Products</span>
+                            <a href="index.html#products">Premium Cheats</a>
+                            <a href="index.html#products">Advanced Features</a>
+                            <a href="#">API Access</a>
+                            <a href="#">Training Courses</a>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Company</span>
+                            <a href="index.html#about">About Us</a>
+                            <a href="index.html#team">Our Team</a>
+                            <a href="#">Careers</a>
+                            <a href="#">Blog</a>
+                        </div>
+                        <div class="footer-pro-col">
+                            <span class="footer-pro-label">Support</span>
+                            <a href="#">Documentation</a>
+                            <a href="#">FAQ</a>
+                            <a href="mailto:contact@scriptkittens.com">Contact</a>
+                            <a href="#">System Status</a>
+                        </div>
+                        <div class="footer-pro-col footer-pro-contact">
+                            <span class="footer-pro-label">Get in touch</span>
+                            <a href="mailto:contact@scriptkittens.com" class="footer-pro-email">contact@scriptkittens.com</a>
+                            <div class="footer-pro-socials">
+                                <a href="https://discord.gg/AqkdsPMU7M" target="_blank" class="footer-pro-social" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="footer-pro-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-pro-marquee">
+            <div class="footer-pro-marquee-inner">
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+                <span class="footer-pro-marquee-word">SCRIPT</span>
+                <span class="footer-pro-marquee-word footer-pro-marquee-accent">KITTENS</span>
+            </div>
+            <div class="footer-pro-marquee-glow"></div>
+        </div>
+
+        <div class="footer-pro-bottom">
+            <div class="footer-pro-bottom-glass">
+                <div class="footer-pro-bottom-inner">
+                    <span class="footer-pro-copy">© 2026 Script Kittens. All rights reserved.</span>
+                    <div class="footer-pro-legal">
+                        <a href="#">Privacy Policy</a>
+                        <span class="footer-pro-legal-dot"></span>
+                        <a href="#">Terms of Service</a>
+                        <span class="footer-pro-legal-dot"></span>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                    <div class="footer-pro-tags">
+                        <span class="footer-pro-tag">#GAMING</span>
+                        <span class="footer-pro-tag">#FREEFIRE</span>
+                        <span class="footer-pro-tag">#TOOLS</span>
+                        <span class="footer-pro-tag">#COMMUNITY</span>
+                        <span class="footer-pro-tag">#SCRIPTKITTENS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cheats.js?v=56.0"></script>
+</body>
+</html>
